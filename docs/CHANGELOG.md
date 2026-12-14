@@ -4,6 +4,9 @@ Below is a summary of all changes and visual improvements implemented in the blo
 
 ### Recent Modifications
 
+- **Dec 14, 2026** - `<pending>`: chore(deps): update dependencies to latest minor/patch and GitHub Actions to latest major versions
+  > *Updated Astro to v7.5.1, `@astrojs/cloudflare` to v14.4.11, `@astrojs/mdx` to v8.2.0, `@astrojs/markdown-remark` to v7.4.0, Wrangler to v4.173.1, ESLint to v10.17.0, Prettier to v3.10.3, Vitest to v5.1.2, and companion packages to their latest minor/patch releases, removed the obsolete `@emnapi/runtime` pnpm override for `@astrojs/astro2tsx@0.1.6`, and upgraded GitHub Actions workflows to `actions/checkout@v7` and `actions/setup-node@v7`.*
+
 - **Nov 06, 2026** - `<pending>`: feat(ui): generalize card glow cursor tracking across all pages with leak prevention
   > *Extracted and generalized card glow cursor tracking into `src/scripts/cardGlow.ts` with `requestAnimationFrame` frame batching and `AbortController` cleanup on `astro:page-load`, enabling smooth cursor-following radial highlights across `/posts`, `/tags`, `/archives`, and `/galleries` with touch device and reduced-motion guards.*
 
