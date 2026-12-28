@@ -4,6 +4,9 @@ Below is a summary of all changes and visual improvements implemented in the blo
 
 ### Recent Modifications
 
+- **Dec 27, 2026** - `<pending>`: feat(about): introduce the blog and recommend four posts for new readers
+  > *Added a personal introduction, refreshed the project cards and tool labels, and linked the existing LinkedIn and Bluesky profiles from the About page.*
+
 - **Dec 14, 2026** - `<pending>`: chore(deps): update dependencies to latest minor/patch and GitHub Actions to latest major versions
   > *Updated Astro to v7.5.1, `@astrojs/cloudflare` to v14.4.11, `@astrojs/mdx` to v8.2.0, `@astrojs/markdown-remark` to v7.4.0, Wrangler to v4.173.1, ESLint to v10.17.0, Prettier to v3.10.3, Vitest to v5.1.2, and companion packages to their latest minor/patch releases, removed the obsolete `@emnapi/runtime` pnpm override for `@astrojs/astro2tsx@0.1.6`, upgraded GitHub Actions workflows to `actions/checkout@v7` and `actions/setup-node@v7`, and disabled the Junie workflows (`.github/workflows/junie*.yml.disabled`).*
 

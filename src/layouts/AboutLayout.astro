@@ -5,8 +5,9 @@ import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Layout from "./Layout.astro";
 import { SITE } from "@/config";
+import { SOCIALS } from "@/constants";
 
-type Props = MarkdownLayoutProps<{ title: string }>;
+type Props = MarkdownLayoutProps<{ title: string; description: string }>;
 
 const { frontmatter } = Astro.props;
 
@@ -16,7 +17,7 @@ const featuredProjects = [
     emoji: "🤖",
     tag: "On-Device AI",
     summary:
-      "100% offline Android coding tutor powered by LiteRT-LM & Gemma with 600+ interactive lessons.",
+      "I built an Android coding tutor with 600+ lessons. Gemma runs on your phone, so you can ask questions offline.",
     stack: ["LiteRT-LM", "Gemma", "Compose"],
     primaryUrl:
       "https://play.google.com/store/apps/details?id=dev.hossain.codematex",
@@ -29,7 +30,7 @@ const featuredProjects = [
     emoji: "🎨",
     tag: "Open Source",
     summary:
-      "Native Jetpack Compose syntax highlighting library & edge Shiki token service for Android and iOS.",
+      "Compose Highlight adds syntax highlighting to Android apps. My Shiki service lets Android and iOS share the same highlighting engine.",
     stack: ["Compose", "Highlight.js", "Shiki"],
     primaryUrl: "https://github.com/hossain-khan/android-compose-highlight",
     primaryLabel: "Compose Lib",
@@ -41,7 +42,7 @@ const featuredProjects = [
     emoji: "📟",
     tag: "E-Ink & Plugins",
     summary:
-      "Android Buddy companion app, display mirror, and custom e-ink plugins (Elements, Quotes, Pickup).",
+      "My TRMNL projects include an Android companion app, a display mirror, and plugins for everything from the periodic table to garbage day.",
     stack: ["Kotlin", "TRMNL", "Liquid"],
     primaryUrl:
       "https://play.google.com/store/apps/details?id=ink.trmnl.android.buddy",
@@ -50,17 +51,17 @@ const featuredProjects = [
     secondaryLabel: "GitHub",
   },
   {
-    name: "Snippet & Vibe Artifacts",
+    name: "Snippet & Developer Tools",
     emoji: "⚡",
-    tag: "Rapid Prototyping",
+    tag: "Android & Cloud",
     summary:
-      "Offline code notebook for Android, Edge Code Playground on Cloudflare Workers, JSON5-Kotlin, and more.",
+      "Snippet is my offline code notebook for Android. I also built Edge Code Playground to run code in five languages through one API.",
     stack: ["Android", "Workers", "Kotlin"],
     primaryUrl:
       "https://play.google.com/store/apps/details?id=dev.hossain.codesnippet",
     primaryLabel: "Snippet App",
     secondaryUrl: "https://hossainkhan.com/#vibe-artifacts",
-    secondaryLabel: "20+ Artifacts",
+    secondaryLabel: "All Projects",
   },
 ];
 
@@ -87,7 +88,10 @@ const aiToolkit = [
 ];
 ---
 
-<Layout title={`${frontmatter.title} | ${SITE.title}`}>
+<Layout
+  title={`${frontmatter.title} | ${SITE.title}`}
+  description={frontmatter.description}
+>
   <Header />
   <Breadcrumb />
   <main id="main-content" class="app-layout">
@@ -114,10 +118,10 @@ const aiToolkit = [
         </p>
         <div class="hero-badges">
           <span class="badge" data-badge>
-            🚀 Engineer
+            🤖 Android Engineer
           </span>
           <span class="badge" data-badge>
-            🧪 Vibe Coder
+            🛠️ Tinkerer
           </span>
           <span class="badge" data-badge>
             🍔 Foodie
@@ -129,7 +133,7 @@ const aiToolkit = [
       </div>
     </div>
 
-    <!-- Brief Bio Intro (from about.md) -->
+    <!-- Bio and recommended posts from about.md -->
     <section
       id="about"
       class="about-intro app-prose mb-8 max-w-app prose-img:border-0"
@@ -139,12 +143,12 @@ const aiToolkit = [
 
     <!-- Visual Bento Grid -->
     <div class="bento-grid mb-24" data-bento-grid>
-      <!-- Bento Card 1: Featured Builds & Vibe-Coded Projects (Full Width) -->
+      <!-- Bento Card 1: Featured projects (full width) -->
       <article class="bento-card bento-span-full" data-bento-card>
         <header class="bento-header">
           <div class="bento-title-group">
-            <span class="bento-eyebrow">Shipped & Vibe-Coded</span>
-            <h2 class="bento-heading">Featured Builds</h2>
+            <span class="bento-eyebrow">Things I've Built</span>
+            <h2 class="bento-heading">Featured Projects</h2>
           </div>
           <a
             href="https://hossainkhan.com/#latest-projects"
@@ -201,7 +205,7 @@ const aiToolkit = [
         <header class="bento-header">
           <div class="bento-title-group">
             <span class="bento-eyebrow">Daily Drivers</span>
-            <h2 class="bento-heading">Stack & AI Toolkit</h2>
+            <h2 class="bento-heading">Tools I Use</h2>
           </div>
         </header>
 
@@ -215,7 +219,7 @@ const aiToolkit = [
             </ul>
           </div>
           <div>
-            <h3 class="stack-group-label">AI Workflow & Edge</h3>
+            <h3 class="stack-group-label">AI & Cloud</h3>
             <ul class="pill-list">
               {aiToolkit.map(item => (
                 <li class="pill">{item}</li>
@@ -238,8 +242,7 @@ const aiToolkit = [
           <div class="fact-row">
             <dt>🎧 Coding Fuel</dt>
             <dd>
-              Ambient sessions — <em>Enigma</em>, <em>Eguana</em>,{" "}
-              <em>Yanni</em> &amp;{" "}
+              I listen to <em>Enigma</em>, <em>Eguana</em>, <em>Yanni</em> &amp;{" "}
               <a
                 href="https://www.youtube.com/watch?v=as9BCiK16d0"
                 target="_blank"
@@ -247,12 +250,13 @@ const aiToolkit = [
               >
                 Max Payne themes
               </a>
+              {"."}
             </dd>
           </div>
           <div class="fact-row">
             <dt>📸 Through the Lens</dt>
             <dd>
-              Capturing moments at{" "}
+              I share my photos at{" "}
               <a
                 href="https://vision.hossainkhan.com/"
                 target="_blank"
@@ -260,7 +264,7 @@ const aiToolkit = [
               >
                 vision.hossainkhan.com
               </a>{" "}
-              (with a live{" "}
+              and through my{" "}
               <a
                 href="https://play.google.com/store/apps/details?id=com.hossainkhan.vision"
                 target="_blank"
@@ -268,7 +272,7 @@ const aiToolkit = [
               >
                 Muzei wallpaper app
               </a>
-              )
+              {"."}
             </dd>
           </div>
           <div class="fact-row">
@@ -290,29 +294,36 @@ const aiToolkit = [
         <div class="connect-copy">
           <h2 class="connect-heading">Let's Connect</h2>
           <p class="connect-quote">
-            "15+ years of crafting code, one feature at a time."
+            Working on something interesting? Found a better way to solve a
+            problem I wrote about? Or just want to say hello? I'd love to hear
+            from you!
           </p>
         </div>
         <footer class="connect-actions">
           <a
-            href="https://hossainkhan.com"
+            href={SITE.profile}
             target="_blank"
             rel="noopener noreferrer"
             class="connect-btn connect-btn-primary"
           >
             Portfolio ↗
           </a>
-          <a
-            href="https://github.com/hossain-khan"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="connect-btn"
-          >
-            GitHub ↗
-          </a>
-          <a href="mailto:blog@hossain.dev" class="connect-btn">
-            blog@hossain.dev
-          </a>
+          {SOCIALS.map(({ name, href }) =>
+            href.startsWith("mailto:") ? (
+              <a href={href} class="connect-btn">
+                {href.slice(7)}
+              </a>
+            ) : (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="connect-btn"
+              >
+                {name} ↗
+              </a>
+            )
+          )}
         </footer>
       </article>
     </div>
@@ -688,6 +699,15 @@ const aiToolkit = [
     opacity: 0.9;
   }
 
+  .about-intro :global(p + p) {
+    margin-top: 1rem;
+  }
+
+  .about-intro :global(h2) {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+  }
+
   /* ── Bento Grid ── */
   .bento-grid {
     display: grid;
@@ -761,6 +781,7 @@ const aiToolkit = [
 
   .bento-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
@@ -837,6 +858,7 @@ const aiToolkit = [
 
   .project-mini-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
